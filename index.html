@@ -74,6 +74,8 @@ const interpret = source => { const memory = {}; let syntaxErrors = 0; for (cons
 const source = ['PRINT "Hello from an interpreter written in Other."', 'LET answer = 40', 'ADD answer 2', 'PRINT answer', 'THIS IS AN INTENTIONAL SYNTAX ERROR', 'PRINT "The interpreter skipped the error and kept going."'].join("\n");
 interpret(source);
 const = intentional_outer_syntax_error;
+function ( {
+let = another_intentional_error;
 `;
 const editor = document.getElementById('code');
 const out = document.getElementById('console');
