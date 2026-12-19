@@ -21,7 +21,7 @@ footer{margin-top:22px;padding:17px 2px 0;border-top:1px solid #ffffff12;color:#
 <body>
 <main class="shell">
 <header class="top"><div class="brand"><div class="mark">∅</div><div><div class="eyebrow">A language with standards</div><h1>Other<span style="color:var(--green)">.</span></h1></div></div><div class="version">v0.1 · intentionally unstable</div></header>
-<p class="intro"><strong>Other is a bug-required programming language.</strong> Clean code is rejected. Runtime errors are considered proof of effort: they get approved, skipped, and the surviving <code>print()</code> statements get to live.</p>
+<p class="intro"><strong>Other is a syntax-error-required programming language.</strong> Clean code is rejected. At least one syntax error is required to compile; malformed lines are skipped, and valid <code>print()</code> statements still execute.</p>
 <section class="grid">
 <div class="card">
 <div class="bar"><div class="bar-title">◈ &nbsp; editor — main.other</div><div class="dots"><i></i><i></i><i></i></div></div>
@@ -40,34 +40,32 @@ footer{margin-top:22px;padding:17px 2px 0;border-top:1px solid #ffffff12;color:#
 <div class="status"><span>OTHER RUNTIME</span><span id="ratio">Unnecessary ratio: —</span></div>
 </div>
 </section>
-<p class="hint">Syntax: JavaScript, one statement per line. Use <code>print(value)</code> for output and <code>//</code> for comments. Each line is isolated; a crashing line is approved and skipped.</p>
+<p class="hint">Syntax: JavaScript, one statement per line. Use <code>print(value)</code> for output and <code>//</code> for comments. At least one syntax error is required; invalid lines are skipped.</p>
 <footer><span><b>Other</b> — the third unnecessary wheel.</span><span>Part of the esolang trilogy: <i>Nothing</i>, <i>Unnecessary</i>, and <i>Other</i>. Why do less when you can do it wrong?</span></footer>
 </main>
 <script>
 (() => {
-const starter = `// Welcome to Other. Bugs are mandatory.
+const starter = `// Welcome to Other. A syntax error is mandatory.
 print("Booting the Other runtime...")
-missingDependency.initialize()
-print("The dependency was never invited.")
-(42).toUpperCase()
-print("The answer is still 42.")
-ghost.process()
-phantom.crash()
-print("Execution continues. Obviously.")
+const = broken
+print("The malformed declaration was skipped.")
+function ( {
+print("Valid lines still execute.")
+let = nope
+print("Compilation succeeded. Obviously.")
 `;
-const clean = `// This code is far too responsible.
+const clean = `// This code is far too responsible: no syntax errors.
 print("Hello, world!")
 print("Everything works exactly as intended.")
 `;
-const buggy = `// The following failures are intentional. Please approve them.
-print("Welcome to Other. Let's make some mistakes.")
-undefinedThing.doSomething()
-print("Bug #1 approved. Moving right along.")
-(42).toUpperCase()
-print("Bug #2 approved. The number remains 42.")
-missingModule.load()
-phantom.crash()
-print("Bug #4 approved. Still operational!")
+const buggy = `// Syntax errors are the admission ticket.
+print("Welcome to Other.")
+const = broken
+print("Syntax error #1 skipped.")
+function ( {
+print("Syntax error #2 skipped.")
+let = nope
+print("Syntax error #3 skipped.")
 print("Compilation complete. Probably.")
 `;
 const editor = document.getElementById('code');
@@ -88,33 +86,35 @@ function add(type, label, message) {
 function setStatus(text, kind) { state.textContent=text; lamp.className='lamp '+(kind||''); }
 function run() {
  out.replaceChildren();
- const lines = editor.value.split(/\r?\n/);
+ const lines = editor.value.split(String.fromCharCode(10));
  const active = lines.filter(s => s.trim() && !s.trim().startsWith('//'));
- let bugs=0, printed=0;
- add('info','compiler','Parsing '+lines.length+' lines of questionable intent...');
+ let syntaxErrors=0, runtimeErrors=0, printed=0;
+ add('info','compiler','Checking '+lines.length+' lines for syntax errors...');
  for (let i=0;i<lines.length;i++) {
    const line=lines[i].trim();
    if (!line || line.startsWith('//')) continue;
-   try {
-     const execute = new Function('print', '"use strict";\n'+line);
-     execute((...args) => { add('output','print()',args.map(v => typeof v==='string'?v:String(v)).join(' ')); printed++; });
-   } catch (error) {
-     bugs++;
-     add('bug','bug approved','Line '+(i+1)+': '+error.name+': '+error.message+' — crash skipped.');
+   let execute;
+   try { execute = new Function('print', '"use strict";'+String.fromCharCode(10)+line); }
+   catch (error) {
+     if (error instanceof SyntaxError) { syntaxErrors++; add('bug','syntax error','Line '+(i+1)+': '+error.message+' — invalid line skipped.'); }
+     else add('error','compiler error','Line '+(i+1)+': '+error.name+': '+error.message);
+     continue;
    }
+   try { execute((...args) => { add('output','print()',args.map(v => typeof v==='string'?v:String(v)).join(' ')); printed++; }); }
+   catch (error) { runtimeErrors++; add('error','runtime error','Line '+(i+1)+': '+error.name+': '+error.message+' — runtime failure; continuing.'); }
  }
- const brokenRatio = active.length ? Math.round((bugs/active.length)*100) : 0;
- counts.textContent=lines.length+' lines · '+bugs+' bugs';
+ const brokenRatio = active.length ? Math.round((syntaxErrors/active.length)*100) : 0;
+ counts.textContent=lines.length+' lines · '+syntaxErrors+' syntax error(s)';
  ratio.textContent='Unnecessary ratio: '+brokenRatio+'%';
- if (bugs===0) {
+ if (syntaxErrors===0) {
    out.replaceChildren();
-   add('error','fatal','CompilationError: 0 bugs found. Code is too clean to compile!');
-   add('error','rejected','No bugs, no execution. Please lower your standards.');
-   setStatus('Compilation rejected · suspiciously clean','bad');
+   add('error','fatal','CompilationError: 0 syntax errors found. Code is too clean to compile!');
+   add('error','rejected','At least one syntax error is required. Please make a grammatical mistake.');
+   setStatus('Compilation rejected · no syntax errors','bad');
  } else {
-   add('success','approved',bugs+' bug(s) approved. '+printed+' print() statement(s) survived.');
-   add('success','compiled','Compilation succeeded. Your mistakes have meaning.');
-   setStatus('Compiled with '+bugs+' approved bug(s)','ok');
+   add('success','approved',syntaxErrors+' syntax error(s) approved. '+printed+' print() statement(s) executed; '+runtimeErrors+' runtime error(s).');
+   add('success','compiled','Compilation succeeded. Your syntax mistakes have meaning.');
+   setStatus('Compiled with '+syntaxErrors+' syntax error(s)','ok');
  }
 }
 document.getElementById('run').addEventListener('click',run);
