@@ -70,8 +70,8 @@ print("Syntax error #3 skipped.")
 print("Compilation complete. Probably.")
 `;
 const selfHosted = String.raw`// THE OTHER INTERPRETER — written in Other itself
-const interpret = source => { const memory = {}; let syntaxErrors = 0; for (const [index, raw] of source.split("\\n").entries()) { const line = raw.trim(); if (!line || line.startsWith("//")) continue; let match; if ((match = line.match(/^PRINT "([^"]*)"$/))) { print(match[1]); continue; } if ((match = line.match(/^LET ([A-Za-z_]\\w*) = (-?\\d+)$/))) { memory[match[1]] = Number(match[2]); continue; } if ((match = line.match(/^ADD ([A-Za-z_]\\w*) (-?\\d+)$/))) { if (!(match[1] in memory)) { syntaxErrors++; print("Line "+(index+1)+": unknown variable "+match[1]); } else memory[match[1]] += Number(match[2]); continue; } if ((match = line.match(/^PRINT ([A-Za-z_]\\w*)$/))) { if (match[1] in memory) print(memory[match[1]]); else { syntaxErrors++; print("Line "+(index+1)+": unknown variable "+match[1]); } continue; } syntaxErrors++; print("Syntax error on line "+(index+1)+": "+line); } if (syntaxErrors === 0) print("Nested compilation rejected: not a single syntax error."); else print("Nested compilation succeeded with "+syntaxErrors+" approved syntax error(s)."); return {syntaxErrors, memory}; };
-const source = ['PRINT "Hello from an interpreter written in Other."', 'LET answer = 40', 'ADD answer 2', 'PRINT answer', 'THIS IS AN INTENTIONAL SYNTAX ERROR', 'PRINT "The interpreter skipped the error and kept going."'].join("\\n");
+const interpret = source => { const memory = {}; let syntaxErrors = 0; for (const [index, raw] of source.split("\n").entries()) { const line = raw.trim(); if (!line || line.startsWith("//")) continue; let match; if ((match = line.match(/^PRINT "([^"]*)"$/))) { print(match[1]); continue; } if ((match = line.match(/^LET ([A-Za-z_]\w*) = (-?\d+)$/))) { memory[match[1]] = Number(match[2]); continue; } if ((match = line.match(/^ADD ([A-Za-z_]\w*) (-?\d+)$/))) { if (!(match[1] in memory)) { syntaxErrors++; print("Line "+(index+1)+": unknown variable "+match[1]); } else memory[match[1]] += Number(match[2]); continue; } if ((match = line.match(/^PRINT ([A-Za-z_]\w*)$/))) { if (match[1] in memory) print(memory[match[1]]); else { syntaxErrors++; print("Line "+(index+1)+": unknown variable "+match[1]); } continue; } syntaxErrors++; print("Syntax error on line "+(index+1)+": "+line); } if (syntaxErrors === 0) print("Nested compilation rejected: not a single syntax error."); else print("Nested compilation succeeded with "+syntaxErrors+" approved syntax error(s)."); return {syntaxErrors, memory}; };
+const source = ['PRINT "Hello from an interpreter written in Other."', 'LET answer = 40', 'ADD answer 2', 'PRINT answer', 'THIS IS AN INTENTIONAL SYNTAX ERROR', 'PRINT "The interpreter skipped the error and kept going."'].join("\n");
 interpret(source);
 const = intentional_outer_syntax_error;
 `;
@@ -117,9 +117,9 @@ function run() {
    setStatus('Compilation rejected · no syntax errors','bad');
    return;
  }
- const body = accepted.map(line => { const normalized = line.replace(/^(const|let)\\s+/, 'var '); return 'try {\\n'+normalized+'\\n} catch (__otherError) { onRuntimeError(__otherError); }'; }).join('\\n');
+ const body = accepted.map(line => { const normalized = line.replace(/^(const|let)\s+/, 'var '); return 'try {\n'+normalized+'\n} catch (__otherError) { onRuntimeError(__otherError); }'; }).join('\n');
  try {
-   new Function('print','onRuntimeError','"use strict";\\n'+body)((...args) => { add('output','print()',args.map(v => typeof v==='string'?v:String(v)).join(' ')); printed++; }, error => { runtimeErrors++; add('error','runtime error',error.name+': '+error.message+' — continuing.'); });
+   new Function('print','onRuntimeError','"use strict";\n'+body)((...args) => { add('output','print()',args.map(v => typeof v==='string'?v:String(v)).join(' ')); printed++; }, error => { runtimeErrors++; add('error','runtime error',error.name+': '+error.message+' — continuing.'); });
  } catch (error) { runtimeErrors++; add('error','runtime error',error.name+': '+error.message); }
  add('success','approved',syntaxErrors+' syntax error(s) approved. '+printed+' print() statement(s) executed; '+runtimeErrors+' runtime error(s).');
  add('success','compiled','Compilation succeeded. Your syntax mistakes have meaning.');
