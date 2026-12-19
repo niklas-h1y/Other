@@ -21,7 +21,7 @@ The playground uses a GitHub-inspired repository layout with a file explorer, ed
 - Supabase is used for project persistence only. Compilation and execution happen locally in the browser.
 - Project data is private to the signed-in account through Supabase Row Level Security.
 
-Files ending in `.other` use the Other compiler. HTML files can be edited and previewed in an isolated browser frame. The Pages tab lists HTML files, with `index.html` treated as the home page. This is a local project preview; it does not automatically publish a public website.
+Files ending in `.other` use the Other compiler. HTML files can be edited and previewed in an isolated browser frame. The Pages tab lists HTML files, with `index.html` treated as the home page. Sign in, add an `index.html`, and use **Publish website** to publish the project's HTML pages. Published sites are stored separately from private projects in Supabase and are publicly readable; `.other` source files are not included. Share links use query parameters such as `?site=my-site-abc123&page=index.html`, so each page can be opened directly. Publishing is explicit; saving a project does not make it public.
 
 ## Security reminder
 
