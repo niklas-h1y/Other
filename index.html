@@ -103,7 +103,7 @@ function setStatus(text, kind) { state.textContent=text; lamp.className='lamp '+
 function run() {
  out.replaceChildren();
  syncEditor();
- const sourceFiles=Object.entries(projectFiles).filter(([name])=>/\\.other$/i.test(name));
+ const sourceFiles=Object.entries(projectFiles).filter(([name])=>/\.other$/i.test(name));
  const parsedFiles=[];
  let totalSyntaxErrors=0,totalExecutable=0,runtimeErrors=0,printed=0;
  add('info','compiler','Checking each .other file for at least one syntax error...');
@@ -140,9 +140,9 @@ function run() {
  }
  const current=parsedFiles.find(file=>file.name===currentFile);
  if(!current){add('error','fatal','The active file is not a compilable .other file.');setStatus('Compilation rejected','bad');return;}
- const body=current.accepted.map(line=>{const normalized=line.replace(/^(const|let)\\s+/,'var ');return 'try {\\n'+normalized+'\\n} catch (__otherError) { onRuntimeError(__otherError); }';}).join('\\n');
+ const body=current.accepted.map(line=>{const normalized=line.replace(/^(const|let)\s+/,'var ');return 'try {\n'+normalized+'\n} catch (__otherError) { onRuntimeError(__otherError); }';}).join('\n');
  try{
-   new Function('print','onRuntimeError','"use strict";\\n'+body)((...args)=>{add('output','print()',args.map(v=>typeof v==='string'?v:String(v)).join(' '));printed++;},error=>{runtimeErrors++;add('error','runtime error',error.name+': '+error.message+' — continuing.');});
+   new Function('print','onRuntimeError','"use strict";\n'+body)((...args)=>{add('output','print()',args.map(v=>typeof v==='string'?v:String(v)).join(' '));printed++;},error=>{runtimeErrors++;add('error','runtime error',error.name+': '+error.message+' — continuing.');});
  }catch(error){runtimeErrors++;add('error','runtime error',error.name+': '+error.message);}
  add('success','approved',totalSyntaxErrors+' syntax error(s) across '+sourceFiles.length+' file(s). '+printed+' print() statement(s) executed; '+runtimeErrors+' runtime error(s).');
  add('success','compiled','Compilation succeeded. Every .other file has at least one syntax error.');
