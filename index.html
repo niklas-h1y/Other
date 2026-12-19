@@ -42,8 +42,8 @@
 <div class="editor-wrap"><textarea id="code" spellcheck="false" aria-label="Other code editor"></textarea></div>
 <div class="actions">
 <input id="project-name" class="filename" style="width:145px" value="my-project" aria-label="Project name"><button id="new-project">New project</button><button class="primary" id="run">▶ Compile &amp; Run (.other)</button><button id="save-file" disabled>Save project</button>
-<button id="clean">Load Clean Code (Fails)</button>
-<button id="buggy">Load Buggy Code (Works)</button>
+<button id="clean">Load Zero-Error Demo (Fails)</button>
+<button id="buggy">Load One-Error Demo (Works)</button>
 <button id="selfhost">Load Self-Hosting Demo</button>
 <button id="share">↗ Share URL</button>
 </div>
@@ -51,7 +51,7 @@
 </div>
 <div class="card">
 <div class="bar"><div class="bar-title">EXECUTION LOG &nbsp; / &nbsp; LIVE</div><button id="clear" style="padding:5px 9px">Clear</button></div>
-<div class="console" id="console" aria-live="polite"><div class="placeholder">No output yet. A syntax-error-free run is a failed run. Break the grammar.</div></div>
+<div class="console" id="console" aria-live="polite"><div class="placeholder">No output yet. Exactly one syntax error is accepted. Zero or multiple errors are rejected.</div></div>
 <div class="status"><span>OTHER SYSTEMS · ALL RIGHTS RESERVED</span><span id="ratio">Unnecessary ratio: —</span></div>
 </div>
 </section>
