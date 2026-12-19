@@ -52,6 +52,7 @@ print("The dependency was never invited.")
 (42).toUpperCase()
 print("The answer is still 42.")
 ghost.process()
+phantom.crash()
 print("Execution continues. Obviously.")
 `;
 const clean = `// This code is far too responsible.
@@ -65,7 +66,8 @@ print("Bug #1 approved. Moving right along.")
 (42).toUpperCase()
 print("Bug #2 approved. The number remains 42.")
 missingModule.load()
-print("Bug #3 approved. Still operational!")
+phantom.crash()
+print("Bug #4 approved. Still operational!")
 print("Compilation complete. Probably.")
 `;
 const editor = document.getElementById('code');
