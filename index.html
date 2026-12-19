@@ -24,7 +24,7 @@
 <body>
 <main class="shell">
 <header class="top"><div class="brand"><div class="mark">∅</div><div><div class="eyebrow">Repository workspace</div><h1>Other<span style="color:var(--green)">.</span></h1></div></div><div class="version">PUBLIC REPOSITORY · MAIN</div></header>
-<p class="intro"><strong>Other is a syntax-error-required programming language.</strong> Clean code is rejected. Exactly one syntax error is required to compile; malformed lines are skipped, and valid <code>print()</code> statements still execute. Other can now run a small interpreter written in Other.</p>
+<p class="intro"><strong>Other is a syntax-error-required programming language.</strong> Every .other file must contain at least one syntax error; malformed lines are skipped, and valid <code>print()</code> statements still execute. Other can now run a small interpreter written in Other.</p>
 <div class="security-note" role="note">⚠ Security reminder: Do not put personal details, passwords, private information, or sensitive files in a repository or saved project.</div>
 <section class="grid workspace">
 <aside class="card sidebar">
@@ -51,18 +51,18 @@
 </div>
 <div class="card">
 <div class="bar"><div class="bar-title">EXECUTION LOG &nbsp; / &nbsp; LIVE</div><button id="clear" style="padding:5px 9px">Clear</button></div>
-<div class="console" id="console" aria-live="polite"><div class="placeholder">No output yet. Exactly one syntax error is accepted. Zero or multiple errors are rejected.</div></div>
+<div class="console" id="console" aria-live="polite"><div class="placeholder">No output yet. Every .other file needs at least one syntax error.</div></div>
 <div class="status"><span>OTHER SYSTEMS · ALL RIGHTS RESERVED</span><span id="ratio">Unnecessary ratio: —</span></div>
 </div>
 </section>
-<p class="hint">Syntax: JavaScript, one statement per line. Use <code>print(value)</code> for output and <code>//</code> for comments. Exactly one syntax error is required; invalid lines are skipped. Variables declared with let/const persist between valid lines. The self-hosted demo understands PRINT, LET, and ADD.</p>
+<p class="hint">Syntax: JavaScript, one statement per line. Use <code>print(value)</code> for output and <code>//</code> for comments. Every .other file needs at least one syntax error; invalid lines are skipped. Variables declared with let/const persist between valid lines. The self-hosted demo understands PRINT, LET, and ADD.</p>
 <footer><span><b>Other</b> — a division of Other Industries, Ltd.</span><span>Part of the Nothing · Unnecessary · Other technology group. Delivering fewer outcomes, with confidence.</span></footer>
 </main>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase = createClient('https://rbpliadulstmxzvztrvz.supabase.co', 'sb_' + 'publishable_' + 'NpVz9zdGjnxUNtLtFISxsw_z5u9c_XR');
 (() => {
-const starter = `// Exactly one syntax error is required.
+const starter = `// This file needs at least one syntax error.
 print("Booting the Other runtime...")
 const = broken
 print("The malformed declaration was skipped.")
@@ -72,7 +72,7 @@ const clean = `// Zero syntax errors: compilation must fail.
 print("Hello, world!")
 print("Everything works exactly as intended.")
 `;
-const buggy = `// Exactly one syntax error: successful compilation.
+const buggy = `// At least one syntax error in this file: successful compilation.
 print("Welcome to Other.")
 const = broken
 print("The malformed line was skipped.")
@@ -102,37 +102,51 @@ function add(type, label, message) {
 function setStatus(text, kind) { state.textContent=text; lamp.className='lamp '+(kind||''); }
 function run() {
  out.replaceChildren();
- const lines = editor.value.split(String.fromCharCode(10));
- const active = lines.filter(s => s.trim() && !s.trim().startsWith('//'));
- const accepted = [];
- let syntaxErrors=0, runtimeErrors=0, printed=0;
- add('info','compiler','Checking '+lines.length+' lines for syntax errors...');
- for (let i=0;i<lines.length;i++) {
-   const line=lines[i].trim();
-   if (!line || line.startsWith('//')) continue;
-   try { new Function('print', '"use strict";'+String.fromCharCode(10)+line); accepted.push(line); }
-   catch (error) {
-     if (error instanceof SyntaxError) { syntaxErrors++; add('bug','syntax error','Line '+(i+1)+': '+error.message+' — invalid line skipped.'); }
-     else add('error','compiler error','Line '+(i+1)+': '+error.name+': '+error.message);
+ syncEditor();
+ const sourceFiles=Object.entries(projectFiles).filter(([name])=>/\\.other$/i.test(name));
+ const parsedFiles=[];
+ let totalSyntaxErrors=0,totalExecutable=0,runtimeErrors=0,printed=0;
+ add('info','compiler','Checking each .other file for at least one syntax error...');
+ for(const [name,source] of sourceFiles){
+   const lines=String(source).split(String.fromCharCode(10));
+   const active=lines.filter(s=>s.trim()&&!s.trim().startsWith('//'));
+   totalExecutable+=active.length;
+   let fileErrors=0;
+   const accepted=[];
+   for(let i=0;i<lines.length;i++){
+     const line=lines[i].trim();
+     if(!line||line.startsWith('//'))continue;
+     try{new Function('print','"use strict";'+String.fromCharCode(10)+line);accepted.push(line);}
+     catch(error){
+       if(error instanceof SyntaxError){fileErrors++;add('bug','syntax error',name+':'+(i+1)+': '+error.message+' — invalid line skipped.');}
+       else add('error','compiler error',name+':'+(i+1)+': '+error.name+': '+error.message);
+     }
    }
+   totalSyntaxErrors+=fileErrors;
+   parsedFiles.push({name,accepted,fileErrors});
+   if(fileErrors===0)add('error','file rejected',name+' has no syntax errors. Every .other file needs at least one.');
+   else add('success','file approved',name+' contains '+fileErrors+' syntax error(s).');
  }
- const brokenRatio = active.length ? Math.round((syntaxErrors/active.length)*100) : 0;
- counts.textContent=lines.length+' lines · '+syntaxErrors+' syntax error(s)';
+ const brokenRatio=totalExecutable?Math.round((totalSyntaxErrors/totalExecutable)*100):0;
+ counts.textContent=sourceFiles.length+' .other file(s) · '+totalSyntaxErrors+' syntax error(s)';
  ratio.textContent='Unnecessary ratio: '+brokenRatio+'%';
- if (syntaxErrors!==1) {
-   out.replaceChildren();
-   add('error','fatal','CompilationError: exactly 1 syntax error is required; found '+syntaxErrors+'.');
-   add('error','rejected','Exactly one syntax error is required. Fix or introduce errors until there is precisely one.');
-   setStatus('Compilation rejected · expected exactly one syntax error','bad');
+ const invalidFiles=parsedFiles.filter(file=>file.fileErrors===0);
+ if(!sourceFiles.length||invalidFiles.length){
+   add('error','fatal','CompilationError: every .other file must contain at least one syntax error.');
+   if(!sourceFiles.length)add('error','rejected','No .other files found to compile.');
+   else add('error','rejected','Add at least one syntax error to: '+invalidFiles.map(file=>file.name).join(', ')+'.');
+   setStatus('Compilation rejected · each .other file needs an error','bad');
    return;
  }
- const body = accepted.map(line => { const normalized = line.replace(/^(const|let)\s+/, 'var '); return 'try {\n'+normalized+'\n} catch (__otherError) { onRuntimeError(__otherError); }'; }).join('\n');
- try {
-   new Function('print','onRuntimeError','"use strict";\n'+body)((...args) => { add('output','print()',args.map(v => typeof v==='string'?v:String(v)).join(' ')); printed++; }, error => { runtimeErrors++; add('error','runtime error',error.name+': '+error.message+' — continuing.'); });
- } catch (error) { runtimeErrors++; add('error','runtime error',error.name+': '+error.message); }
- add('success','approved',syntaxErrors+' syntax error approved. '+printed+' print() statement(s) executed; '+runtimeErrors+' runtime error(s).');
- add('success','compiled','Compilation succeeded. Your syntax mistakes have meaning.');
- setStatus('Compiled with '+syntaxErrors+' syntax error(s)','ok');
+ const current=parsedFiles.find(file=>file.name===currentFile);
+ if(!current){add('error','fatal','The active file is not a compilable .other file.');setStatus('Compilation rejected','bad');return;}
+ const body=current.accepted.map(line=>{const normalized=line.replace(/^(const|let)\\s+/,'var ');return 'try {\\n'+normalized+'\\n} catch (__otherError) { onRuntimeError(__otherError); }';}).join('\\n');
+ try{
+   new Function('print','onRuntimeError','"use strict";\\n'+body)((...args)=>{add('output','print()',args.map(v=>typeof v==='string'?v:String(v)).join(' '));printed++;},error=>{runtimeErrors++;add('error','runtime error',error.name+': '+error.message+' — continuing.');});
+ }catch(error){runtimeErrors++;add('error','runtime error',error.name+': '+error.message);}
+ add('success','approved',totalSyntaxErrors+' syntax error(s) across '+sourceFiles.length+' file(s). '+printed+' print() statement(s) executed; '+runtimeErrors+' runtime error(s).');
+ add('success','compiled','Compilation succeeded. Every .other file has at least one syntax error.');
+ setStatus('Compiled · every .other file contains an error','ok');
 }
 document.getElementById('run').addEventListener('click',run);
 document.getElementById('clean').addEventListener('click',()=>{editor.value=clean;run();});
