@@ -4,11 +4,11 @@
 
 ## Compiler rules
 
-- **Exactly one syntax error is required.** Zero syntax errors is too clean; two or more are too chaotic. Both are rejected.
-- The compiler checks executable lines individually. The one malformed line is logged and skipped; valid lines continue.
+- **Every `.other` file must contain at least one syntax error.** The requirement is checked independently for each file, not across the project. A clean file causes compilation to fail, even if another file contains syntax errors.
+- A file may contain more than one syntax error. Each malformed line is logged and skipped; valid lines in the active file continue executing.
 - Runtime errors are separate from syntax errors and do not count toward the one-error requirement.
 - Valid lines execute in a shared scope, so variables declared with `let` or `const` remain available to later lines.
-- The playground reports the percentage of executable lines with syntax errors.
+- The playground reports the percentage of executable lines with syntax errors across the project.
 - The self-hosting interpreter demo interprets a small language with `PRINT`, `LET`, and `ADD`.
 
 ## Repository workspace
