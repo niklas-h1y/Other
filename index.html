@@ -16,18 +16,25 @@
 .status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);background:#fbfcfd;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.025em}.status strong{color:var(--text);font-weight:650}.lamp{display:inline-block;width:7px;height:7px;border-radius:50%;background:#aab5c2;margin-right:8px}.lamp.ok{background:var(--green);box-shadow:0 0 0 3px #16a36a18}.lamp.bad{background:var(--red);box-shadow:0 0 0 3px #dc535318}
 .hint{margin-top:16px;color:#748195;font-size:11px}.hint code,.intro code{font:inherit;background:#e9eef6;color:#334c70;border-radius:4px;padding:2px 5px}footer{margin-top:38px;padding:17px 1px 0;border-top:1px solid #dce3eb;color:#8490a0;font-size:10px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer b{color:#4a586b;font-weight:700}footer a{color:var(--accent);text-decoration:none}
 @media(max-width:820px){.shell{padding:24px 16px}.top{margin-bottom:30px}.grid{grid-template-columns:1fr}.console{height:300px}textarea{height:350px}}@media(max-width:480px){.shell{padding:20px 12px}.version{font-size:8px;padding:6px 7px}.brand{gap:9px}.brand h1{font-size:19px}.mark{width:38px;height:38px}.actions button:last-child{margin-left:0}.status{align-items:flex-start;flex-direction:column;gap:5px}}
+
+.workspace{display:grid;grid-template-columns:230px minmax(0,1.08fr) minmax(0,.92fr);gap:14px;align-items:stretch}.sidebar{min-width:0}.sidebar .bar{padding:0 13px}.sidebody{padding:14px;background:#fff}.auth-title{font-size:11px;font-weight:750;margin:0 0 8px}.auth-note{font-size:10px;color:var(--muted);margin:7px 0 12px}.auth-fields{display:grid;gap:7px}.auth-fields input,.filename{min-width:0;width:100%;border:1px solid #dce3eb;border-radius:6px;padding:9px 10px;font:12px ui-sans-serif,system-ui;color:var(--text);background:#fff}.auth-buttons{display:flex;gap:6px;margin-top:8px}.auth-buttons button{flex:1;padding:8px 6px;font-size:10px}.account-line{font-size:10px;color:var(--muted);overflow-wrap:anywhere;margin:7px 0}.divider{height:1px;background:var(--line);margin:14px 0}.file-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.file-head strong{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#58677a}.file-list{display:grid;gap:4px;max-height:290px;overflow:auto}.file-item{width:100%;text-align:left;padding:8px 9px;border:1px solid transparent;background:#fff;font:11px ui-monospace,monospace;color:#44546a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-item.active{background:#edf4ff;border-color:#cfe0ff;color:#1d4ed8}.file-empty{font-size:10px;color:#8a96a5;padding:8px 3px}.file-actions{display:flex;gap:6px;margin-top:9px}.file-actions button{flex:1;padding:7px 5px;font-size:10px}.auth-state{font-size:10px;color:var(--muted);margin-top:7px;min-height:15px}.filename{width:160px;padding:5px 8px;font:11px ui-monospace,monospace}.workspace .editor-wrap textarea{height:430px}.workspace .console{height:430px}
+@media(max-width:1050px){.workspace{grid-template-columns:210px minmax(0,1fr)}.workspace>.card:last-child{grid-column:2}.workspace .sidebar{grid-row:1 / span 2}.workspace .console{height:280px}}@media(max-width:700px){.workspace{grid-template-columns:1fr}.workspace .sidebar{grid-row:auto}.workspace>.card:last-child{grid-column:auto}.workspace .editor-wrap textarea{height:330px}.workspace .console{height:260px}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top"><div class="brand"><div class="mark">∅</div><div><div class="eyebrow">Enterprise syntax governance</div><h1>Other<span style="color:var(--green)">.</span></h1></div></div><div class="version">COMPLIANCE TIER · 0.1</div></header>
 <p class="intro"><strong>Other is a syntax-error-required programming language.</strong> Clean code is rejected. At least one syntax error is required to compile; malformed lines are skipped, and valid <code>print()</code> statements still execute. Other can now run a small interpreter written in Other.</p>
-<section class="grid">
+<section class="grid workspace">
+<aside class="card sidebar"><div class="bar"><div class="bar-title">REPOSITORY</div><span class="version" style="padding:4px 6px">MAIN</span></div><div class="sidebody">
+<p class="auth-title">Account access</p><div id="auth-form"><div class="auth-fields"><input id="auth-email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address"><input id="auth-password" type="password" autocomplete="current-password" placeholder="Password" aria-label="Account password"></div><div class="auth-buttons"><button id="sign-in" class="primary">Sign in</button><button id="sign-up">Create account</button></div><p class="auth-note">Use your own account password. It is not the database password.</p></div>
+<div id="account-panel" hidden><div class="account-line" id="account-email"></div><button id="sign-out">Sign out</button></div><div class="auth-state" id="auth-state" aria-live="polite">Not signed in</div><div class="divider"></div>
+<div class="file-head"><strong>Explorer</strong><button id="new-file" style="padding:5px 8px" disabled>+ New</button></div><div class="file-list" id="file-list"><div class="file-empty">Sign in to load your files.</div></div><div class="file-actions"><button id="delete-file" disabled>Delete</button><button id="refresh-files" disabled>Refresh</button></div></div></aside>
 <div class="card">
-<div class="bar"><div class="bar-title">SOURCE CONTROL &nbsp; / &nbsp; MAIN.OTHER</div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="bar"><div class="bar-title">SOURCE CONTROL &nbsp; / &nbsp;</div><input id="filename" class="filename" value="main.other" aria-label="File name"><div class="dots"><i></i><i></i><i></i></div></div>
 <div class="editor-wrap"><textarea id="code" spellcheck="false" aria-label="Other code editor"></textarea></div>
 <div class="actions">
-<button class="primary" id="run">▶ Compile &amp; Run (.other)</button>
+<button class="primary" id="run">▶ Compile &amp; Run (.other)</button><button id="save-file" disabled>Save to cloud</button>
 <button id="clean">Load Clean Code (Fails)</button>
 <button id="buggy">Load Buggy Code (Works)</button>
 <button id="selfhost">Load Self-Hosting Demo</button>
@@ -44,7 +51,9 @@
 <p class="hint">Syntax: JavaScript, one statement per line. Use <code>print(value)</code> for output and <code>//</code> for comments. At least one syntax error is required; invalid lines are skipped. Variables declared with let/const persist between valid lines. The self-hosted demo understands PRINT, LET, and ADD.</p>
 <footer><span><b>Other</b> — a division of Other Industries, Ltd.</span><span>Part of the Nothing · Unnecessary · Other technology group. Delivering fewer outcomes, with confidence.</span></footer>
 </main>
-<script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient('https://rbpliadulstmxzvztrvz.supabase.co', 'sb_' + 'publishable_' + 'NpVz9zdGjnxUNtLtFISxsw_z5u9c_XR');
 (() => {
 const starter = `// Welcome to Other. A syntax error is mandatory.
 print("Booting the Other runtime...")
@@ -139,9 +148,26 @@ document.getElementById('share').addEventListener('click',async()=>{
  catch (_) { add('info','share',url); }
  history.replaceState(null,'',url);
 });
+
+const authForm=document.getElementById('auth-form'), accountPanel=document.getElementById('account-panel'), authState=document.getElementById('auth-state'), fileList=document.getElementById('file-list'), filenameInput=document.getElementById('filename');
+let currentUser=null, selectedFileId=null, fileCache=[];
+function authMessage(message){authState.textContent=message;}
+function renderFiles(){fileList.replaceChildren();if(!fileCache.length){const empty=document.createElement('div');empty.className='file-empty';empty.textContent='No saved files yet. Create one.';fileList.append(empty);return;}for(const file of fileCache){const button=document.createElement('button');button.className='file-item'+(file.id===selectedFileId?' active':'');button.textContent='▤  '+file.name;button.addEventListener('click',()=>openFile(file.id));fileList.append(button);}}
+async function refreshFiles(){if(!currentUser)return;const {data,error}=await supabase.from('other_files').select('id,name,content,updated_at').order('updated_at',{ascending:false});if(error){authMessage('Could not load files: '+error.message);return;}fileCache=data||[];renderFiles();}
+async function openFile(id){const file=fileCache.find(x=>x.id===id);if(!file)return;selectedFileId=file.id;filenameInput.value=file.name;editor.value=file.content;renderFiles();setStatus('Loaded '+file.name,'ok');}
+async function saveCurrentFile(){if(!currentUser){authMessage('Sign in before saving.');return;}const name=filenameInput.value.trim().replace(/[^a-zA-Z0-9._ -]/g,'').slice(0,120);if(!name||!/\.other$/i.test(name)){authMessage('Use a filename ending in .other');return;}const {data,error}=await supabase.from('other_files').upsert({owner_id:currentUser.id,name,content:editor.value},{onConflict:'owner_id,name'}).select('id,name,content,updated_at').single();if(error){authMessage('Save failed: '+error.message);return;}selectedFileId=data.id;filenameInput.value=data.name;await refreshFiles();authMessage('Saved '+data.name+' to Supabase.');setStatus('Cloud save complete','ok');}
+function newFile(){selectedFileId=null;filenameInput.value='untitled.other';editor.value='// A syntax error is required for compilation.\nprint("Hello from Other")\nconst = intentional_error\n';renderFiles();setStatus('New file · not saved','');}
+async function deleteCurrentFile(){if(!currentUser||!selectedFileId)return;const file=fileCache.find(x=>x.id===selectedFileId);if(!file||!confirm('Delete '+file.name+' from your cloud workspace?'))return;const {error}=await supabase.from('other_files').delete().eq('id',selectedFileId);if(error){authMessage('Delete failed: '+error.message);return;}selectedFileId=null;await refreshFiles();newFile();authMessage('File deleted.');}
+async function updateAuthUI(){const {data}=await supabase.auth.getSession();currentUser=data.session?.user||null;authForm.hidden=!!currentUser;accountPanel.hidden=!currentUser;document.getElementById('account-email').textContent=currentUser?.email||'';for(const id of ['new-file','refresh-files','delete-file','save-file'])document.getElementById(id).disabled=!currentUser||(id==='delete-file'&&!selectedFileId);if(currentUser){authMessage('Signed in · private workspace');await refreshFiles();}else{fileCache=[];selectedFileId=null;renderFiles();authMessage('Not signed in');}}
+document.getElementById('sign-in').addEventListener('click',async()=>{const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;const {error}=await supabase.auth.signInWithPassword({email,password});if(error){authMessage(error.message);return;}await updateAuthUI();});
+document.getElementById('sign-up').addEventListener('click',async()=>{const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;if(password.length<8){authMessage('Choose an account password with at least 8 characters.');return;}const {data,error}=await supabase.auth.signUp({email,password});if(error){authMessage(error.message);return;}if(data.session)await updateAuthUI();else authMessage('Account created. Check your email to confirm, then sign in.');});
+document.getElementById('sign-out').addEventListener('click',async()=>{await supabase.auth.signOut();await updateAuthUI();});
+document.getElementById('save-file').addEventListener('click',saveCurrentFile);document.getElementById('new-file').addEventListener('click',newFile);document.getElementById('delete-file').addEventListener('click',deleteCurrentFile);document.getElementById('refresh-files').addEventListener('click',refreshFiles);supabase.auth.onAuthStateChange(()=>setTimeout(updateAuthUI,0));
+
 editor.addEventListener('keydown',e=>{
  if(e.key==='Tab'){e.preventDefault();const a=editor.selectionStart,b=editor.selectionEnd;editor.setRangeText('  ',a,b,'end');}
 });
+updateAuthUI();
 run();
 })();
 </script>
