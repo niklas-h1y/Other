@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d12">
+<title>Other — the bug-required language</title>
+<style>
+:root{color-scheme:dark;--bg:#090d12;--panel:#101720;--panel2:#0c1219;--line:#253342;--text:#dce7f1;--muted:#8293a5;--green:#a3e635;--cyan:#67e8f9;--red:#fb7185;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142333 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}
+.shell{max-width:1180px;margin:auto;padding:34px 22px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border:1px solid #49612c;border-radius:12px;display:grid;place-items:center;color:var(--green);font-size:23px;background:#172113;box-shadow:0 0 30px #a3e63514}.eyebrow{color:var(--green);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.brand h1{font-size:22px;letter-spacing:-.05em;margin:1px 0 0}.version{color:var(--muted);font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.intro{margin:0 0 22px;color:var(--muted);max-width:760px}.intro strong{color:var(--text);font-weight:600}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:linear-gradient(180deg,#121b25,#0e151d);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 14px 40px #0003}.bar{height:44px;padding:0 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#ffffff03}.bar-title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b8c6d4}.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#40505f}.dots i:first-child{background:#fb7185}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#a3e635}
+.editor-wrap{position:relative;background:var(--panel2)}textarea{display:block;width:100%;height:430px;resize:vertical;border:0;outline:0;background:transparent;color:#d4e4f2;padding:19px 20px;font:13px/1.85 inherit;tab-size:2;white-space:pre;overflow:auto;caret-color:var(--green)}textarea:focus{box-shadow:inset 0 0 0 1px #a3e63530}textarea::selection{background:#a3e63535}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding:13px 15px;border-top:1px solid var(--line)}button{font:600 11px inherit;letter-spacing:.02em;border:1px solid var(--line);background:#17222d;color:var(--text);border-radius:7px;padding:10px 12px;cursor:pointer;transition:.15s}button:hover{border-color:#61788d;transform:translateY(-1px)}button.primary{background:var(--green);border-color:var(--green);color:#10170a}button.primary:hover{background:#bef264}.actions button:last-child{margin-left:auto}
+.console{height:430px;overflow:auto;padding:16px;background:#080d12;font-size:12px}.entry{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff0a;white-space:pre-wrap;overflow-wrap:anywhere}.tag{flex:0 0 76px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}.entry.output .tag{color:var(--cyan)}.entry.bug .tag{color:var(--amber)}.entry.error .tag{color:var(--red)}.entry.success .tag{color:var(--green)}.entry .msg{color:#cbd5df}.placeholder{color:#647487;padding:8px 0}
+.status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.status strong{color:var(--text);font-weight:500}.lamp{display:inline-block;width:7px;height:7px;border-radius:50%;background:#647487;margin-right:7px}.lamp.ok{background:var(--green);box-shadow:0 0 9px #a3e63588}.lamp.bad{background:var(--red);box-shadow:0 0 9px #fb718588}
+footer{margin-top:22px;padding:17px 2px 0;border-top:1px solid #ffffff12;color:#708195;font-size:11px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer b{color:#a7b6c6;font-weight:500}footer a{color:var(--cyan);text-decoration:none}.hint{margin-top:13px;color:#718295;font-size:11px}
+@media(max-width:780px){.shell{padding:22px 14px}.grid{grid-template-columns:1fr}.console{height:280px}textarea{height:350px}.top{align-items:flex-start}.actions button:last-child{margin-left:0}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="mark">∅</div><div><div class="eyebrow">A language with standards</div><h1>Other<span style="color:var(--green)">.</span></h1></div></div><div class="version">v0.1 · intentionally unstable</div></header>
+<p class="intro"><strong>Other is a bug-required programming language.</strong> Clean code is rejected. Runtime errors are considered proof of effort: they get approved, skipped, and the surviving <code>print()</code> statements get to live.</p>
+<section class="grid">
+<div class="card">
+<div class="bar"><div class="bar-title">◈ &nbsp; editor — main.other</div><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="editor-wrap"><textarea id="code" spellcheck="false" aria-label="Other code editor"></textarea></div>
+<div class="actions">
+<button class="primary" id="run">▶ Compile &amp; Run (.other)</button>
+<button id="clean">Load Clean Code (Fails)</button>
+<button id="buggy">Load Buggy Code (Works)</button>
+<button id="share">↗ Share URL</button>
+</div>
+<div class="status"><span><i class="lamp" id="lamp"></i><strong id="state">Awaiting questionable code</strong></span><span id="counts">0 lines · 0 bugs</span></div>
+</div>
+<div class="card">
+<div class="bar"><div class="bar-title">▣ &nbsp; compiler output</div><button id="clear" style="padding:5px 9px">Clear</button></div>
+<div class="console" id="console" aria-live="polite"><div class="placeholder">No output yet. A clean run is a failed run. Make a mess.</div></div>
+<div class="status"><span>OTHER RUNTIME</span><span id="ratio">Unnecessary ratio: —</span></div>
+</div>
+</section>
+<p class="hint">Syntax: JavaScript, one statement per line. Use <code>print(value)</code> for output and <code>//</code> for comments. Each line is isolated; a crashing line is approved and skipped.</p>
+<footer><span><b>Other</b> — the third unnecessary wheel.</span><span>Part of the esolang trilogy: <i>Nothing</i>, <i>Unnecessary</i>, and <i>Other</i>. Why do less when you can do it wrong?</span></footer>
+</main>
+<script>
+(() => {
+const starter = `// Welcome to Other. Bugs are mandatory.
+print("Booting the Other runtime...")
+missingDependency.initialize()
+print("The dependency was never invited.")
+const answer = 42
+answer.toUpperCase()
+print("The answer is still " + answer + ".")
+ghost.process()
+print("Execution continues. Obviously.")
+`;
+const clean = `// This code is far too responsible.
+const greeting = "Hello, world!"
+print(greeting)
+print("Everything works exactly as intended.")
+`;
+const buggy = `// The following failures are intentional. Please approve them.
+print("Welcome to Other. Let's make some mistakes.")
+undefinedThing.doSomething()
+print("Bug #1 approved. Moving right along.")
+const number = 42
+number.toUpperCase()
+print("Bug #2 approved. The number remains " + number + ".")
+missingModule.load()
+print("Bug #3 approved. Still operational!")
+print("Compilation complete. Probably.")
+`;
+const editor = document.getElementById('code');
+const out = document.getElementById('console');
+const state = document.getElementById('state');
+const lamp = document.getElementById('lamp');
+const counts = document.getElementById('counts');
+const ratio = document.getElementById('ratio');
+const starterHash = () => { try { return decodeURIComponent(escape(atob(location.hash.slice(1)))); } catch (_) { return null; } };
+const fromHash = location.hash.length > 1 ? starterHash() : null;
+editor.value = fromHash !== null ? fromHash : starter;
+function add(type, label, message) {
+ const row = document.createElement('div'); row.className = 'entry ' + type;
+ const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = label;
+ const msg = document.createElement('span'); msg.className = 'msg'; msg.textContent = message;
+ row.append(tag,msg); out.appendChild(row); out.scrollTop = out.scrollHeight;
+}
+function setStatus(text, kind) { state.textContent=text; lamp.className='lamp '+(kind||''); }
+function run() {
+ out.replaceChildren();
+ const lines = editor.value.split(/\r?\n/);
+ const active = lines.filter(s => s.trim() && !s.trim().startsWith('//'));
+ let bugs=0, printed=0;
+ add('info','compiler','Parsing '+lines.length+' lines of questionable intent...');
+ for (let i=0;i<lines.length;i++) {
+   const line=lines[i].trim();
+   if (!line || line.startsWith('//')) continue;
+   try {
+     const execute = new Function('print', '"use strict";\n'+line);
+     execute((...args) => { add('output','print()',args.map(v => typeof v==='string'?v:String(v)).join(' ')); printed++; });
+   } catch (error) {
+     bugs++;
+     add('bug','bug approved','Line '+(i+1)+': '+error.name+': '+error.message+' — crash skipped.');
+   }
+ }
+ const brokenRatio = active.length ? Math.round((bugs/active.length)*100) : 0;
+ counts.textContent=lines.length+' lines · '+bugs+' bugs';
+ ratio.textContent='Unnecessary ratio: '+brokenRatio+'%';
+ if (bugs===0) {
+   out.replaceChildren();
+   add('error','fatal','CompilationError: 0 bugs found. Code is too clean to compile!');
+   add('error','rejected','No bugs, no execution. Please lower your standards.');
+   setStatus('Compilation rejected · suspiciously clean','bad');
+ } else {
+   add('success','approved',bugs+' bug(s) approved. '+printed+' print() statement(s) survived.');
+   add('success','compiled','Compilation succeeded. Your mistakes have meaning.');
+   setStatus('Compiled with '+bugs+' approved bug(s)','ok');
+ }
+}
+document.getElementById('run').addEventListener('click',run);
+document.getElementById('clean').addEventListener('click',()=>{editor.value=clean;run();});
+document.getElementById('buggy').addEventListener('click',()=>{editor.value=buggy;run();});
+document.getElementById('clear').addEventListener('click',()=>{out.replaceChildren();out.innerHTML='<div class="placeholder">Console cleared. The bugs remain in your code.</div>';});
+document.getElementById('share').addEventListener('click',async()=>{
+ const encoded=btoa(unescape(encodeURIComponent(editor.value)));
+ const url=location.href.split('#')[0]+'#'+encoded;
+ try { await navigator.clipboard.writeText(url); add('success','share','Share URL copied to clipboard.'); }
+ catch (_) { add('info','share',url); }
+ history.replaceState(null,'',url);
+});
+editor.addEventListener('keydown',e=>{
+ if(e.key==='Tab'){e.preventDefault();const a=editor.selectionStart,b=editor.selectionEnd;editor.setRangeText('  ',a,b,'end');}
+});
+run();
+})();
+</script>
+</body>
+</html>
