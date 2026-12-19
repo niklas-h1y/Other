@@ -49,24 +49,21 @@ const starter = `// Welcome to Other. Bugs are mandatory.
 print("Booting the Other runtime...")
 missingDependency.initialize()
 print("The dependency was never invited.")
-const answer = 42
-answer.toUpperCase()
-print("The answer is still " + answer + ".")
+(42).toUpperCase()
+print("The answer is still 42.")
 ghost.process()
 print("Execution continues. Obviously.")
 `;
 const clean = `// This code is far too responsible.
-const greeting = "Hello, world!"
-print(greeting)
+print("Hello, world!")
 print("Everything works exactly as intended.")
 `;
 const buggy = `// The following failures are intentional. Please approve them.
 print("Welcome to Other. Let's make some mistakes.")
 undefinedThing.doSomething()
 print("Bug #1 approved. Moving right along.")
-const number = 42
-number.toUpperCase()
-print("Bug #2 approved. The number remains " + number + ".")
+(42).toUpperCase()
+print("Bug #2 approved. The number remains 42.")
 missingModule.load()
 print("Bug #3 approved. Still operational!")
 print("Compilation complete. Probably.")
