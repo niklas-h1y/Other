@@ -2,26 +2,33 @@
 
 **Other** is a syntax-error-required esoteric programming language. Try it in the [live playground](https://niklas-h1y.github.io/Other/).
 
-## Language rules
+## Compiler rules
 
-- **No syntax errors = fatal error.** If every executable line is syntactically valid, compilation is rejected: `CompilationError: 0 syntax errors found. Code is too clean to compile!`
-- **At least one syntax error = successful compilation.** The compiler checks each non-empty, non-comment line as JavaScript. Lines with syntax errors are logged and skipped; valid lines still execute.
-- **Persistent program scope.** Valid lines execute in one shared scope, so variables declared with `let` or `const` remain available to later lines. Runtime errors are logged separately and do not stop subsequent lines.
-- **Self-hosting interpreter prototype.** Choose **Load Self-Hosting Demo** in the playground. It loads an interpreter implemented in Other's JavaScript-compatible source. That interpreter reads a small native Other language with `PRINT`, `LET`, and `ADD` instructions, skips invalid instructions, and requires at least one syntax error in the interpreted program too.
-- **Unnecessary ratio.** The playground reports the percentage of executable lines with syntax errors. Aim for 50% or more for the bonus.
+- **Exactly one syntax error is required.** Zero syntax errors is too clean; two or more are too chaotic. Both are rejected.
+- The compiler checks executable lines individually. The one malformed line is logged and skipped; valid lines continue.
+- Runtime errors are separate from syntax errors and do not count toward the one-error requirement.
+- Valid lines execute in a shared scope, so variables declared with `let` or `const` remain available to later lines.
+- The playground reports the percentage of executable lines with syntax errors.
+- The self-hosting interpreter demo interprets a small language with `PRINT`, `LET`, and `ADD`.
 
-## Cloud workspace
+## Repository workspace
 
-The playground includes a GitHub-style repository explorer backed by Supabase:
+The playground uses a GitHub-inspired repository layout with a file explorer, editor, execution log, and **Files / Online** tabs.
 
-- Create an account with your email and a password, or sign in to an existing account.
-- Create, open, edit, save, refresh, and delete `.other` files.
-- Saved files are private to the account that owns them.
-- Compilation and execution happen in the browser; saving a file does not automatically execute it.
-- The database uses row-level security. The browser only contains the Supabase project URL and publishable key; no database password or service-role key is shipped to the client.
+- Create and edit project files in the browser.
+- Save an entire project to the **Online** tab using Supabase.
+- Load saved projects back into the editor.
+- Supabase is used for project persistence only. Compilation and execution happen locally in the browser.
+- Project data is private to the signed-in account through Supabase Row Level Security.
 
-The app loads `@supabase/supabase-js` from the esm.sh CDN. It remains a single HTML file with no build step, but requires an internet connection for Supabase and the client library.
+Files ending in `.other` can be compiled. You can create `.html` files as source files, but HTML preview and execution are **not implemented yet**; that is a planned future feature.
 
-The browser's JavaScript engine is still the bootstrap runtime; this is a self-hosted interpreter prototype, not yet a standalone native compiler. Comments begin with `//`.
+## Security reminder
+
+**Do not put personal details, passwords, private information, API keys, or sensitive files in a repository or saved project.** Treat online projects as content you may expose or share. Never commit secrets.
+
+The browser uses the Supabase project URL and publishable key. It does not contain a database password or service-role key.
+
+The browser's JavaScript engine is still the bootstrap runtime; the self-hosted interpreter is a prototype, not yet a standalone native compiler. Comments begin with `//`.
 
 Part of the esolang trilogy: *Nothing*, *Unnecessary*, and *Other*. If it works, it probably doesn't belong here.
