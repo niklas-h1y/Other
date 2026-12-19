@@ -13,7 +13,7 @@
 
 ## Repository workspace
 
-The playground uses a GitHub-inspired repository layout with a file explorer, editor, execution log, and **Files / Online** tabs.
+The playground uses a GitHub-inspired repository layout with a file explorer, editor, execution log, and **Files / Pages / Online** tabs.
 
 - Create and edit project files in the browser.
 - Save an entire project to the **Online** tab using Supabase.
@@ -21,7 +21,7 @@ The playground uses a GitHub-inspired repository layout with a file explorer, ed
 - Supabase is used for project persistence only. Compilation and execution happen locally in the browser.
 - Project data is private to the signed-in account through Supabase Row Level Security.
 
-Files ending in `.other` can be compiled. You can create `.html` files as source files, but HTML preview and execution are **not implemented yet**; that is a planned future feature.
+Files ending in `.other` use the Other compiler. HTML files can be edited and previewed in an isolated browser frame. The Pages tab lists HTML files, with `index.html` treated as the home page. This is a local project preview; it does not automatically publish a public website.
 
 ## Security reminder
 
@@ -29,6 +29,6 @@ Files ending in `.other` can be compiled. You can create `.html` files as source
 
 The browser uses the Supabase project URL and publishable key. It does not contain a database password or service-role key.
 
-The browser's JavaScript engine is still the bootstrap runtime; the self-hosted interpreter is a prototype, not yet a standalone native compiler. Comments begin with `//`.
+HTML previews execute in a sandboxed iframe. The browser's JavaScript engine is still the bootstrap runtime; the self-hosted interpreter is a prototype, not yet a standalone native compiler. Comments begin with `//`.
 
 Part of the esolang trilogy: *Nothing*, *Unnecessary*, and *Other*. If it works, it probably doesn't belong here.
